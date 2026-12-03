@@ -1,0 +1,160 @@
+/* ===== Couleurs, polices et espacements de la charte ===== */
+:root {
+    /* couleurs */
+    --gold:  #C6A15B;   /* accent seulement, jamais pour du texte long */
+    --stone: #E8E3D9;   /* fond général */
+    --ivory: #F7F5F0;   /* cartes, panneaux, bulles du guide */
+    --text:  #342B24;   /* texte principal */
+    --wood:  #5A4030;   /* sidebar, boutons secondaires */
+    --grey:  #A9A397;   /* séparateurs, infos secondaires */
+
+    /* polices */
+    --font-title: 'Lora', Georgia, serif;
+    --font-body:  Arial, Helvetica, sans-serif;
+
+    /* grille de 8 px */
+    --s1: 8px;  --s2: 16px;  --s3: 24px;  --s4: 32px;  --s6: 48px;  --s8: 64px;
+
+    /* divers */
+    --radius: 8px;
+    --shadow: 0 2px 8px rgba(52, 43, 36, .12);
+    --sidebar-w: 260px;
+    --speed: .3s;
+}
+
+/* ===== Reset léger ===== */
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+img, svg { display: block; max-width: 100%; }
+button, input, select, textarea { font: inherit; color: inherit; }
+
+/* ===== Base ===== */
+body {
+    min-height: 100vh;
+    background: var(--stone);
+    color: var(--text);
+    font: 16px/1.6 var(--font-body);
+}
+
+/* titres : Lora semi-gras, collés à leur contenu */
+h1, h2, h3 {
+    font-family: var(--font-title);
+    font-weight: 600;
+    line-height: 1.25;
+    margin-bottom: var(--s1);
+}
+h1 { font-size: clamp(32px, 4vw, 40px); }  /* titre de page */
+h2 { font-size: clamp(24px, 3vw, 30px); }  /* titre de salle */
+h3 { font-size: clamp(20px, 2vw, 24px); }  /* titre d'œuvre */
+
+/* lignes de 60 à 75 caractères environ */
+p { max-width: 70ch; margin-bottom: var(--s2); }
+small, .muted { font-size: 14px; color: #6b6259; }  /* plus foncé que le gris pierre, pour rester lisible */
+
+a { color: var(--wood); text-underline-offset: 3px; }
+
+hr { border: 0; border-top: 1px solid var(--grey); margin: var(--s4) 0; }
+
+/* ===== Mise en page : sidebar à gauche, contenu à droite ===== */
+.layout { display: flex; min-height: 100vh; }
+
+.main {
+    flex: 1;
+    margin-left: var(--sidebar-w);   /* laisse la place à la sidebar */
+    padding: var(--s8) var(--s4) var(--s4);
+    transition: margin-left var(--speed) ease;
+}
+body.sidebar-closed .main { margin-left: 0; }
+
+/* barre du haut (Musée, Roulette du temps) */
+.topbar {
+    position: fixed;
+    top: var(--s2);
+    right: var(--s2);
+    display: flex;
+    gap: var(--s2);
+    z-index: 20;
+}
+
+/* ===== Boutons communs ===== */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s1);                  /* 8 px entre l'icône et le libellé */
+    min-height: 44px;                /* zone de clic minimale */
+    padding: var(--s1) var(--s2);
+    border: 1px solid var(--wood);
+    border-radius: var(--radius);
+    background: var(--ivory);
+    color: var(--text);
+    text-decoration: none;
+    cursor: pointer;
+    transition: background var(--speed), box-shadow var(--speed);
+}
+.btn:hover { box-shadow: var(--shadow); }
+
+.btn--primary { background: var(--wood); color: var(--ivory); }
+.btn--gold    { background: var(--gold); color: var(--text); border-color: var(--gold); } /* brun sur doré */
+
+/* sélectionné : couleur + contour, pas seulement la couleur */
+.btn.is-active { background: var(--wood); color: var(--ivory); outline: 2px solid var(--gold); }
+
+.btn:disabled, .btn[aria-disabled="true"] { opacity: .5; cursor: not-allowed; box-shadow: none; }
+
+/* bouton rond pour les flèches ‹ › */
+.btn--round { width: 44px; padding: 0; justify-content: center; border-radius: 50%; }
+
+/* focus clavier visible partout */
+:focus-visible { outline: 3px solid var(--wood); outline-offset: 3px; }
+
+/* ===== Cartes et panneaux ===== */
+.card {
+    background: var(--ivory);
+    border-radius: var(--radius);
+    padding: var(--s3);
+    box-shadow: var(--shadow);
+}
+.panel { background: var(--ivory); border-radius: var(--radius); padding: var(--s4); }
+
+/* bulle du guide */
+.bubble {
+    position: relative;
+    max-width: 260px;
+    padding: var(--s2);
+    background: var(--ivory);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    font-size: 14px;
+}
+.bubble::after {  /* petite pointe vers le guide */
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: var(--s3);
+    border: 8px solid transparent;
+    border-bottom: 0;
+    border-top-color: var(--ivory);
+}
+
+/* ===== Utilitaires ===== */
+.stack > * + * { margin-top: var(--s2); }   /* éléments liés */
+.section + .section { margin-top: var(--s4); }
+.center { text-align: center; }
+.hidden { display: none !important; }
+
+/* texte réservé aux lecteurs d'écran */
+.sr-only {
+    position: absolute; width: 1px; height: 1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+/* ===== Accessibilité : animations coupées si demandé ===== */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+/* ===== Mobile : la sidebar passe par-dessus le contenu ===== */
+@media (max-width: 768px) {
+    :root { --sidebar-w: 220px; }
+    .main { margin-left: 0; padding: var(--s8) var(--s2) var(--s2); }
+}
