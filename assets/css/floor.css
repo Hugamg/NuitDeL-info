@@ -1,0 +1,102 @@
+/* ===== Page ÉTAGE (floor) – à charger APRÈS base.css =====
+   Toutes les classes commencent par .floor pour ne rien casser ailleurs. */
+
+/* La scène remplit l'espace de .main (padding 64 px en haut, 32 px en bas) */
+.floor {
+    position: relative;
+    height: calc(100vh - var(--s8) - var(--s4));
+    min-height: 520px;
+    overflow: hidden;
+    overflow: clip;
+}
+.floor-scene { position: absolute; inset: 0; z-index: 0; }
+.floor-world {
+    position: absolute; top: 0; bottom: 0; left: 0;
+    transition: transform var(--wt, 1s) ease-in-out;
+    will-change: transform;
+}
+
+/* Pastille couleur de l'année */
+.floor-swatch {
+    position: absolute; z-index: 4; top: var(--s3); left: 50%; transform: translateX(-50%);
+    width: min(440px, calc(100% - 160px));
+    display: flex; gap: var(--s2); align-items: center;
+    padding: var(--s2) 20px;
+    background: var(--ivory); border-radius: 16px; box-shadow: var(--shadow);
+}
+.floor-swatch i {
+    flex: none; width: 36px; height: 36px; border-radius: 50%;
+    border: 3px solid var(--ivory); box-shadow: 0 1px 3px rgba(0, 0, 0, .2);
+}
+.floor-swatch b { display: block; font: 600 16px/1.3 var(--font-title); }
+.floor-swatch p { margin: 4px 0 0; font-size: 14px; line-height: 1.5; color: #6b6259; }
+
+/* Flèches ‹ › (base : .btn.btn--round) */
+.floor-ctl { position: absolute; z-index: 5; top: 50%; transform: translateY(-50%); width: 52px; height: 52px; font-size: 24px; font-weight: 700; }
+.floor-prev { left: 0; }
+.floor-next { right: 0; }
+
+/* Cartels de salle */
+.floor-sign { position: absolute; bottom: 234px; transform: translateX(-50%); width: 259px; text-align: center; text-decoration: none; color: var(--text); }
+.floor-plate {
+    display: block; padding: 29px 19px;
+    background: var(--ivory); border: 1px solid var(--wood); border-radius: var(--radius);
+    box-shadow: 0 4px 8px rgba(52, 43, 36, .12);
+    transition: transform var(--speed), box-shadow var(--speed);
+}
+.floor-sign:hover .floor-plate { box-shadow: 0 8px 20px rgba(52, 43, 36, .2); }
+.floor-plate__label { display: block; font-size: 15px; color: #6b6259; margin-bottom: 10px; }
+.floor-plate__title { display: block; font: 600 26px/1.15 var(--font-title); }
+.floor-plate small { display: block; font-size: 17px; font-weight: 700; color: var(--text); margin-top: 10px; }
+/* salle où se trouve le guide : soulevée + contour plus épais (pas que la couleur) */
+.floor-sign.is-here .floor-plate { transform: translateY(-8px); border: 2px solid var(--text); box-shadow: 0 14px 16px rgba(52, 43, 36, .25); }
+
+/* Portes */
+.floor-door { position: absolute; bottom: 0; width: 113px; height: 178px; margin-left: -56px; }
+.floor-door svg { width: 113px; height: 178px; overflow: visible; }
+.floor-leaf { transform-origin: 4px 0; transition: transform .35s ease; }
+.floor-door:hover .floor-leaf, .floor-door:focus-visible .floor-leaf { transform: scaleX(.7); }
+.floor-door.is-open .floor-leaf { transform: scaleX(.15); }
+
+/* Guide */
+.floor-guide {
+    position: absolute; bottom: 0; left: 0; z-index: 3;
+    width: 59px; height: 119px; margin-left: -30px;
+    color: var(--text);
+    transition: left var(--wt, 1s) linear;
+}
+.floor-guide svg { width: 100%; height: 100%; overflow: visible; }
+.floor-guide.is-left svg { transform: scaleX(-1); }
+.floor-guide .l1, .floor-guide .l2 { transform-origin: 20px 48px; }
+.floor-guide .a1, .floor-guide .a2 { transform-origin: 20px 26px; }
+.floor-guide.is-walking .l1, .floor-guide.is-walking .a2 { animation: floor-swing .45s ease-in-out infinite alternate; }
+.floor-guide.is-walking .l2, .floor-guide.is-walking .a1 { animation: floor-swing .45s ease-in-out infinite alternate-reverse; }
+@keyframes floor-swing { from { transform: rotate(-22deg); } to { transform: rotate(22deg); } }
+
+/* Bulle du guide (base : .bubble) */
+.floor-hint {
+    position: absolute; bottom: calc(100% + var(--s2)); left: 50%; margin-left: -40px;
+    width: 255px; max-width: none;
+    border: 1px solid var(--wood); border-radius: 16px;
+    font-size: 15px; line-height: 1.5;
+}
+.floor-hint b { font: 600 16px var(--font-title); }
+/* bulle retournée quand le guide est au bord droit */
+.floor-hint.is-flip { left: auto; right: 50%; margin-left: 0; margin-right: -40px; }
+.floor-hint.is-flip::after { left: auto; right: var(--s3); }
+
+/* ===== Mobile ===== */
+@media (max-width: 768px) {
+    .floor { height: 540px; }
+    .floor-swatch { top: 56px; width: 100%; padding: 12px var(--s2); }
+    .floor-swatch p { font-size: 13px; }
+    .floor-sign { width: 184px; bottom: 174px; }
+    .floor-plate { padding: var(--s2) 12px; }
+    .floor-plate__title { font-size: 19px; }
+    .floor-plate__label { font-size: 13px; }
+    .floor-plate small { font-size: 14px; }
+    .floor-door { width: 84px; height: 132px; margin-left: -42px; }
+    .floor-door svg { width: 84px; height: 132px; }
+    .floor-hint { width: 196px; }
+    .floor-ctl { top: auto; bottom: 12px; transform: none; width: 48px; height: 48px; }
+}
