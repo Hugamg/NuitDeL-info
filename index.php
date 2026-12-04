@@ -47,6 +47,7 @@ function e(mixed $v): string {
     <link rel="stylesheet" href="assets/css/floor.css">
     <link rel="stylesheet" href="assets/css/salle.css">
     <link rel="stylesheet" href="assets/css/guide.css">
+    <link rel="stylesheet" href="assets/css/invention.css">
 </head>
 <body>
 <div class="layout">
