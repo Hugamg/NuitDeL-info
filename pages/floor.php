@@ -68,7 +68,7 @@ $hex = ($floor && preg_match('/^#[0-9a-fA-F]{6}$/', $floor['code_hex'])) ? $floo
         <button class="btn btn--round floor-ctl floor-next" id="floor-next" type="button" aria-label="Salle suivante">›</button>
     <?php endif; ?>
 
-    <!-- Scène : cartels, portes, guide -->
+    <!-- Scène : cartels et portes -->
     <div class="floor-scene">
         <div class="floor-world" id="floor-world">
 
@@ -92,27 +92,18 @@ $hex = ($floor && preg_match('/^#[0-9a-fA-F]{6}$/', $floor['code_hex'])) ? $floo
                 </a>
             <?php endforeach; ?>
 
-            <!-- Le guide -->
-            <div class="floor-guide" id="floor-guide">
-                <svg viewBox="0 0 40 88" aria-hidden="true">
-                    <g stroke="currentColor" stroke-width="4" stroke-linecap="round" fill="none">
-                        <circle cx="20" cy="10" r="8"/><path d="M20 18v30"/>
-                        <path class="a1" d="M20 26 10 42"/><path class="a2" d="M20 26l10 16"/>
-                        <path class="l1" d="M20 48 12 86"/><path class="l2" d="M20 48l8 38"/>
-                    </g>
-                </svg>
-                <div class="bubble floor-hint" id="floor-hint" aria-live="polite">
-                    <?php if ($dbError): ?>
-                        <b>Oups…</b><br>Impossible de lire la base de données.
-                    <?php elseif (!$sections): ?>
-                        <b>Étage <?= e($year) ?></b><br>Aucune salle n'est encore ouverte ici.
-                    <?php else: ?>
-                        <b>Bienvenue en <?= e($year) ?></b><br>
-                        <?= $isFutur ? 'Un futur imaginé : ' : '' ?><?= e($total) ?> découverte<?= $total > 1 ? 's' : '' ?>
-                        dans <?= count($sections) ?> salle<?= count($sections) > 1 ? 's' : '' ?>. Suivez-moi ›
-                    <?php endif; ?>
-                </div>
-            </div>
+            <!-- Message d'accueil du guide (le guide lui-même est créé par guide.js) -->
+            <template id="floor-say">
+                <?php if ($dbError): ?>
+                    <b>Oups…</b><br>Impossible de lire la base de données.
+                <?php elseif (!$sections): ?>
+                    <b>Étage <?= e($year) ?></b><br>Aucune salle n'est encore ouverte ici.
+                <?php else: ?>
+                    <b>Bienvenue en <?= e($year) ?></b><br>
+                    <?= $isFutur ? 'Un futur imaginé : ' : '' ?><?= e($total) ?> découverte<?= $total > 1 ? 's' : '' ?>
+                    dans <?= count($sections) ?> salle<?= count($sections) > 1 ? 's' : '' ?>. Suivez-moi ›
+                <?php endif; ?>
+            </template>
 
         </div>
     </div>

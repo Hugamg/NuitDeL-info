@@ -1,10 +1,12 @@
 /* ===== Page ÉTAGE (floor) – à charger APRÈS base.css =====
    Toutes les classes commencent par .floor pour ne rien casser ailleurs. */
 
-/* La scène remplit l'espace de .main (padding 64 px en haut, 32 px en bas) */
+/* La scène remplit l'espace de .main jusqu'en bas de l'écran :
+   le sol de l'étage est au même niveau que le bas de l'ascenseur */
 .floor {
     position: relative;
-    height: calc(100vh - var(--s8) - var(--s4));
+    height: calc(100vh - var(--s8));
+    margin-bottom: calc(-1 * var(--s4));   /* annule le padding du bas de .main */
     min-height: 520px;
     overflow: hidden;
     overflow: clip;
@@ -12,7 +14,7 @@
 .floor-scene { position: absolute; inset: 0; z-index: 0; }
 .floor-world {
     position: absolute; top: 0; bottom: 0; left: 0;
-    transition: transform var(--wt, 1s) ease-in-out;
+    transition: transform var(--wt, 1s) linear;   /* même rythme que les pas du guide */
     will-change: transform;
 }
 
@@ -58,33 +60,6 @@
 .floor-door:hover .floor-leaf, .floor-door:focus-visible .floor-leaf { transform: scaleX(.7); }
 .floor-door.is-open .floor-leaf { transform: scaleX(.15); }
 
-/* Guide */
-.floor-guide {
-    position: absolute; bottom: 0; left: 0; z-index: 3;
-    width: 59px; height: 119px; margin-left: -30px;
-    color: var(--text);
-    transition: left var(--wt, 1s) linear;
-}
-.floor-guide svg { width: 100%; height: 100%; overflow: visible; }
-.floor-guide.is-left svg { transform: scaleX(-1); }
-.floor-guide .l1, .floor-guide .l2 { transform-origin: 20px 48px; }
-.floor-guide .a1, .floor-guide .a2 { transform-origin: 20px 26px; }
-.floor-guide.is-walking .l1, .floor-guide.is-walking .a2 { animation: floor-swing .45s ease-in-out infinite alternate; }
-.floor-guide.is-walking .l2, .floor-guide.is-walking .a1 { animation: floor-swing .45s ease-in-out infinite alternate-reverse; }
-@keyframes floor-swing { from { transform: rotate(-22deg); } to { transform: rotate(22deg); } }
-
-/* Bulle du guide (base : .bubble) */
-.floor-hint {
-    position: absolute; bottom: calc(100% + var(--s2)); left: 50%; margin-left: -40px;
-    width: 255px; max-width: none;
-    border: 1px solid var(--wood); border-radius: 16px;
-    font-size: 15px; line-height: 1.5;
-}
-.floor-hint b { font: 600 16px var(--font-title); }
-/* bulle retournée quand le guide est au bord droit */
-.floor-hint.is-flip { left: auto; right: 50%; margin-left: 0; margin-right: -40px; }
-.floor-hint.is-flip::after { left: auto; right: var(--s3); }
-
 /* ===== Mobile ===== */
 @media (max-width: 768px) {
     .floor { height: 540px; }
@@ -97,6 +72,5 @@
     .floor-plate small { font-size: 14px; }
     .floor-door { width: 84px; height: 132px; margin-left: -42px; }
     .floor-door svg { width: 84px; height: 132px; }
-    .floor-hint { width: 196px; }
     .floor-ctl { top: auto; bottom: 12px; transform: none; width: 48px; height: 48px; }
 }

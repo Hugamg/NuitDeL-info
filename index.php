@@ -46,6 +46,7 @@ function e(mixed $v): string {
     <link rel="stylesheet" href="assets/css/sidebar.css">
     <link rel="stylesheet" href="assets/css/floor.css">
     <link rel="stylesheet" href="assets/css/salle.css">
+    <link rel="stylesheet" href="assets/css/guide.css">
 </head>
 <body>
 <div class="layout">
@@ -81,8 +82,10 @@ function e(mixed $v): string {
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 
 <!-- un script par fonctionnalité -->
+<script src="assets/js/guide.js" defer></script>      <!-- le guide unique : AVANT les autres -->
 <script src="assets/js/elevator.js" defer></script>
 <script src="assets/js/floor.js" defer></script>
+<script src="assets/js/salle.js" defer></script>
 <!-- 👉 AJOUT PAGE (3/3) : le JS de la nouvelle page, avec defer
      ex : <script src="assets/js/doors.js" defer></script>
           <script src="assets/js/wheel.js" defer></script>

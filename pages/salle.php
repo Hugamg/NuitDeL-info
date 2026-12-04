@@ -118,25 +118,16 @@ $urlEtage = '?page=floor&year=' . $year;   // bouton « fermer » : retour à l'
             <?php endforeach; ?>
         </ul>
 
-        <!-- Le guide : il entre dans la salle et commente -->
+        <!-- Ce que dit le guide dans la salle (le guide lui-même est créé par guide.js) -->
         <?php $n = count($avancees); ?>
-        <div class="salle-guide">
-            <div class="bubble salle-guide__bulle" aria-live="polite">
-                <b>Salle <?= e($salle['categorie']) ?></b><br>
-                <?php if ($n): ?>
-                    <?= $n ?> pièce<?= $n > 1 ? 's' : '' ?> en <?= e($salle['annee']) ?>.
-                    Cliquez une pièce pour lire sa fiche complète.
-                <?php else: ?>
-                    Cette salle est encore vide… Revenez bientôt !
-                <?php endif; ?>
-            </div>
-            <svg class="salle-guide__perso" viewBox="0 0 40 88" aria-hidden="true">
-                <g stroke="currentColor" stroke-width="4" stroke-linecap="round" fill="none">
-                    <circle cx="20" cy="10" r="8"/><path d="M20 18v30"/>
-                    <path class="a1" d="M20 26 10 42"/><path class="a2" d="M20 26l10 16"/>
-                    <path class="l1" d="M20 48 12 86"/><path class="l2" d="M20 48l8 38"/>
-                </g>
-            </svg>
-        </div>
+        <template id="salle-say">
+            <b>Salle <?= e($salle['categorie']) ?></b><br>
+            <?php if ($n): ?>
+                <?= $n ?> pièce<?= $n > 1 ? 's' : '' ?> en <?= e($salle['annee']) ?>.
+                Cliquez une pièce pour lire sa fiche complète.
+            <?php else: ?>
+                Cette salle est encore vide… Revenez bientôt !
+            <?php endif; ?>
+        </template>
     </div>
 <?php endif; ?>

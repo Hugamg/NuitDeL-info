@@ -1,0 +1,57 @@
+/* ===== LE GUIDE : un seul bonhomme pour tout le musée (créé par guide.js) ===== */
+.mguide {
+    position: fixed;
+    left: 0;
+    bottom: 0;
+    z-index: 30;                         /* au-dessus de la sidebar : il peut être dans la cabine */
+    width: 59px;
+    height: 119px;
+    color: var(--text);
+    pointer-events: none;
+    transition-property: transform, opacity;   /* la durée est donnée par guide.js à chaque pas */
+    transition-timing-function: linear;
+    will-change: transform;
+}
+.mguide.is-hidden { visibility: hidden; }
+.mguide.is-gone { opacity: 0; }          /* il s'efface dans l'embrasure d'une porte */
+.mguide__perso {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    /* liseré clair : il reste visible sur le bois sombre de la cabine */
+    filter: drop-shadow(0 0 1.5px #F7F5F0) drop-shadow(0 0 1.5px #F7F5F0);
+}
+.mguide.is-left .mguide__perso { transform: scaleX(-1); }
+
+/* bras et jambes qui balancent quand il marche */
+.mguide .l1, .mguide .l2 { transform-origin: 20px 48px; }
+.mguide .a1, .mguide .a2 { transform-origin: 20px 26px; }
+.mguide.is-walking .l1, .mguide.is-walking .a2 { animation: mguide-pas .45s ease-in-out infinite alternate; }
+.mguide.is-walking .l2, .mguide.is-walking .a1 { animation: mguide-pas .45s ease-in-out infinite alternate-reverse; }
+@keyframes mguide-pas { from { transform: rotate(-22deg); } to { transform: rotate(22deg); } }
+
+/* sa bulle (base : .bubble) */
+.mguide__bulle {
+    position: absolute;
+    bottom: calc(100% + var(--s2));
+    left: 50%;
+    margin-left: -40px;
+    width: 255px;
+    max-width: none;
+    border: 1px solid var(--wood);
+    border-radius: 16px;
+    font-size: 15px;
+    line-height: 1.5;
+    opacity: 0;
+    transition: opacity .3s;
+}
+.mguide.is-talking .mguide__bulle { opacity: 1; pointer-events: auto; }
+.mguide__bulle b { font: 600 16px var(--font-title); }
+
+/* près du bord droit : la bulle passe à gauche du guide */
+.mguide.is-flip .mguide__bulle { left: auto; right: 50%; margin-left: 0; margin-right: -40px; }
+.mguide.is-flip .mguide__bulle::after { left: auto; right: var(--s3); }
+
+@media (max-width: 768px) {
+    .mguide__bulle { width: 196px; }
+}
