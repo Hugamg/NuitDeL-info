@@ -4,14 +4,14 @@ declare(strict_types=1);
 session_start();
 
 // connexion BDD : désactivée pour le moment, on la réactivera quand la BDD sera prête
-// require __DIR__ . '/config/db.php';
-// $pdo = db();
+require __DIR__ . '/config/db.php';
+$pdo = db();
 
 // page demandée, limitée à une liste autorisée
 // 👉 AJOUT PAGE (1/3) : ajouter ici le nom de la nouvelle page
 //    ex : 'login', 'register', 'profile'...
 //    le fichier correspondant devra s'appeler pages/<nom>.php
-$pages = ['home', 'floor', 'category', 'invention'];
+$pages = ['home', 'floor', 'salle', 'category', 'invention'];
 $page  = $_GET['page'] ?? 'home';
 if (!in_array($page, $pages, true)) {
     $page = 'home';
@@ -44,9 +44,8 @@ function e(mixed $v): string {
     <!-- base d'abord, puis un fichier par fonctionnalité -->
     <link rel="stylesheet" href="assets/css/base.css">
     <link rel="stylesheet" href="assets/css/sidebar.css">
-    <!-- 👉 AJOUT PAGE (2/3) : le CSS de la nouvelle page, toujours APRÈS base.css
-         ex : <link rel="stylesheet" href="assets/css/doors.css">
-              <link rel="stylesheet" href="assets/css/wheel.css"> -->
+    <link rel="stylesheet" href="assets/css/floor.css">
+    <link rel="stylesheet" href="assets/css/salle.css">
 </head>
 <body>
 <div class="layout">
@@ -83,6 +82,7 @@ function e(mixed $v): string {
 
 <!-- un script par fonctionnalité -->
 <script src="assets/js/elevator.js" defer></script>
+<script src="assets/js/floor.js" defer></script>
 <!-- 👉 AJOUT PAGE (3/3) : le JS de la nouvelle page, avec defer
      ex : <script src="assets/js/doors.js" defer></script>
           <script src="assets/js/wheel.js" defer></script>
