@@ -1,0 +1,166 @@
+/* ===== Sidebar : fixe à gauche, fond bois ===== */
+.sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 20;
+    width: var(--sidebar-w);
+    display: flex;
+    gap: var(--s1);
+    padding: var(--s2) var(--s1);
+    background: var(--wood);
+    transition: transform var(--speed) ease;
+}
+.sidebar.is-collapsed { transform: translateX(-100%); }
+
+/* ===== Bouton plier / déplier ===== */
+.toggle-sidebar {
+    position: fixed;
+    top: var(--s2);
+    left: calc(var(--sidebar-w) + var(--s2));
+    z-index: 21;
+    display: flex;
+    align-items: center;
+    gap: var(--s1);
+    min-height: 44px;
+    padding: 0 var(--s2);
+    background: var(--ivory);
+    border: 1px solid var(--grey);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    transition: left var(--speed) ease;
+}
+body.sidebar-closed .toggle-sidebar { left: var(--s2); }
+
+/* ===== Panneau des années ===== */
+.elevator-panel {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s1);
+    width: 160px;
+    min-height: 0;          /* permet le scroll de la grille */
+}
+
+.years-grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-auto-rows: min-content;
+    gap: var(--s1);
+    overflow-y: auto;
+    padding: 4px;           /* pour que le focus ne soit pas coupé */
+    scrollbar-width: thin;
+    scrollbar-color: var(--gold) transparent;
+}
+
+/* bouton année : rectangle arrondi, 44px mini */
+.year-btn,
+.arrow {
+    min-height: 44px;
+    border: 2px solid transparent;
+    border-radius: var(--radius);
+    background: var(--ivory);
+    color: var(--text);
+    font-size: 14px;
+    cursor: pointer;
+    transition: background var(--speed), box-shadow var(--speed), transform .15s;
+}
+
+.year-btn:hover,
+.arrow:hover     { background: var(--stone); box-shadow: var(--shadow); }
+.year-btn:active { transform: scale(.96); }
+
+/* sélectionné : couleur + contour + marqueur (pas que la couleur) */
+.year-btn.is-active {
+    background: var(--gold);
+    border-color: var(--ivory);
+    font-weight: 700;
+}
+.year-btn.is-active::before { content: "● "; font-size: 10px; }
+
+/* focus clavier bien visible */
+.year-btn:focus-visible,
+.arrow:focus-visible,
+.toggle-sidebar:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 2px;
+}
+
+/* flèches haut / bas */
+.arrow {
+    background: var(--stone);
+    font-weight: 700;
+}
+.arrow small { font-weight: 400; color: var(--text); }
+.arrow:disabled { opacity: .5; cursor: not-allowed; }
+
+/* ===== Cage d'ascenseur ===== */
+.shaft {
+    position: relative;
+    flex: 1;
+    border-radius: var(--radius);
+    /* rails discrets */
+    background:
+        linear-gradient(90deg, transparent 48%, rgba(169,163,151,.35) 48% 52%, transparent 52%),
+        linear-gradient(180deg, var(--ivory), var(--stone));
+    overflow: hidden;
+}
+
+.cabin {
+    position: absolute;
+    top: 0;
+    left: 4px;
+    right: 4px;
+    height: 110px;          /* le y est géré par GSAP */
+    display: flex;
+    flex-direction: column;
+    border: 2px solid var(--gold);
+    border-radius: var(--radius);
+    background: var(--ivory);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+}
+
+/* écran de l'étage */
+.cabin-display {
+    padding: 2px 4px;
+    background: var(--gold);
+    color: var(--text);
+    font-size: 11px;
+    text-align: center;
+}
+.cabin-display strong { font-size: 13px; }
+
+.cabin-inside {
+    position: relative;
+    flex: 1;
+    display: grid;
+    place-items: end center;
+}
+
+/* le bonhomme */
+.guide {
+    width: 26px;
+    height: 70px;
+    fill: none;
+    stroke: var(--text);
+    stroke-width: 3;
+    stroke-linecap: round;
+}
+
+/* portes : ouvertes au départ (scaleX 0) */
+.door {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 50%;
+    background: var(--wood);
+    transform: scaleX(0);
+}
+.door--left  { left: 0;  transform-origin: left; }
+.door--right { right: 0; transform-origin: right; border-left: 1px solid var(--gold); }
+
+/* ===== Mobile : la sidebar passe par-dessus le contenu ===== */
+@media (max-width: 768px) {
+    .sidebar { box-shadow: 4px 0 16px rgba(52, 43, 36, .3); }
+}

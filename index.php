@@ -3,9 +3,9 @@ declare(strict_types=1);
 
 session_start();
 
-// connexion BDD (pas encore de requêtes)
-require __DIR__ . '/config/db.php';
-$pdo = db();
+// connexion BDD : désactivée pour le moment, on la réactivera quand la BDD sera prête
+// require __DIR__ . '/config/db.php';
+// $pdo = db();
 
 // page demandée, limitée à une liste autorisée
 // 👉 AJOUT PAGE (1/3) : ajouter ici le nom de la nouvelle page
