@@ -19,9 +19,9 @@ function db(): PDO
     }
 
     $host = defined('DB_HOST') ? DB_HOST : 'localhost';
-    $name = defined('DB_NAME') ? DB_NAME : 'musee_numerique';
+    $name = defined('DB_NAME') ? DB_NAME : 'chronos2046';
     $user = defined('DB_USER') ? DB_USER : 'root';
-    $pass = defined('DB_PASS') ? DB_PASS : '';
+    $pass = defined('DB_PASS') ? DB_PASS : 'Ecl!pse@71@';
 
     try {
         $pdo = new PDO(
